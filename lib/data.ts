@@ -1,11 +1,29 @@
-export const projects = [
+export type Project = {
+  id: number;
+  title: string;
+  category: string;
+  tags: string[];
+  description: string;
+  url: string;
+  year: string;
+  featured: boolean;
+  color: string;
+  accentColor: string;
+  image?: string;
+  fallbackImage?: string;
+  illustrative?: boolean;
+};
+
+export const projects: Project[] = [
   {
     id: 1,
+    fallbackImage: "cover-code",
     title: "FirstMove",
+    image: "firstmove",
     category: "Mobile / Full Stack",
-    tags: ["React Native", "Node.js", "Real-time"],
+    tags: ["React Native", "Node.js", "Generative AI"],
     description:
-      "A social platform that transforms events into private, interactive communities. Built mobile experiences with real-time engagement, intuitive discovery flows, and scalable user-driven features.",
+      "A social platform turning events into interactive communities. Full-stack and mobile development, with AI integrations for content, text, and image generation at FirstMove / Cyphagenics.",
     url: "https://firstmove.live/",
     year: "2025",
     featured: true,
@@ -14,6 +32,9 @@ export const projects = [
   },
   {
     id: 2,
+    fallbackImage: "cover-code",
+    image: "cover-code",
+    illustrative: true,
     title: "COBRA (PENCOM)",
     category: "Full Stack",
     tags: ["Next.js", "NestJS", "TypeScript", "Government"],
@@ -28,6 +49,8 @@ export const projects = [
 
   {
     id: 3,
+    fallbackImage: "coronation",
+    image: "coronation",
     title: "CapTable (Coronation Registrars)",
     category: "Frontend",
     tags: ["Angular", "TypeScript", "Finance"],
@@ -41,6 +64,9 @@ export const projects = [
   },
   {
     id: 4,
+    fallbackImage: "cover-mobile",
+    image: "cover-mobile",
+    illustrative: true,
     title: "NearCash",
     category: "Full Stack",
     tags: ["React", "Node.js", "Fintech"],
@@ -54,6 +80,8 @@ export const projects = [
   },
   {
     id: 5,
+    fallbackImage: "culture",
+    image: "culture",
     title: "Culture Bridge",
     category: "Web App",
     tags: ["Next.js", "UI/UX", "Community"],
@@ -67,10 +95,13 @@ export const projects = [
   },
   {
     id: 6,
+    fallbackImage: "lifestores",
+    image: "lifestores",
     title: "Lifestores Healthcare",
     category: "Full Stack",
     tags: ["React", "Node.js", "Healthcare"],
-    description: "A comprehensive healthcare platform connecting patients with pharmacies and health services across Nigeria.",
+    description:
+      "A comprehensive healthcare platform connecting patients with pharmacies and health services across Nigeria.",
     url: "https://lifestoreshealthcare.com/",
     year: "2023",
     featured: true,
@@ -80,10 +111,13 @@ export const projects = [
 
   {
     id: 7,
+    fallbackImage: "asoebi",
+    image: "asoebi",
     title: "Asoebi Africa",
     category: "E-Commerce",
     tags: ["Next.js", "E-commerce", "Fashion"],
-    description: "A premium African fashion e-commerce platform celebrating traditional fabric and modern design.",
+    description:
+      "A premium African fashion e-commerce platform celebrating traditional fabric and modern design.",
     url: "https://staging.asoebi.africa/",
     year: "2023",
     featured: false,
@@ -92,10 +126,13 @@ export const projects = [
   },
   {
     id: 8,
+    fallbackImage: "neighborhood",
+    image: "neighborhood",
     title: "Job Listing Platform",
     category: "Web App",
     tags: ["React", "CSS", "UX"],
-    description: "A clean, performant job board with advanced filtering, real-time search, and company profiles.",
+    description:
+      "A clean, performant job board with advanced filtering, real-time search, and company profiles.",
     url: "https://top-pro-neighboorhood.netlify.app/",
     year: "2022",
     featured: false,
@@ -104,10 +141,13 @@ export const projects = [
   },
   {
     id: 9,
+    fallbackImage: "store",
+    image: "store",
     title: "E-Commerce Illustration UI",
     category: "Web Design",
     tags: ["UI Design", "Illustration", "React"],
-    description: "A visually rich e-commerce interface with custom illustrations, playful interactions, and a bold brand identity.",
+    description:
+      "A visually rich e-commerce interface with custom illustrations, playful interactions, and a bold brand identity.",
     url: "https://competent-yalow-986023.netlify.app/",
     year: "2022",
     featured: false,
@@ -116,10 +156,13 @@ export const projects = [
   },
   {
     id: 10,
+    fallbackImage: "neighborhood",
+    image: "neighborhood",
     title: "Neighborhood Services",
     category: "Full Stack",
     tags: ["React", "API", "Node.js"],
-    description: "A hyper-local services marketplace connecting skilled professionals with customers in their area.",
+    description:
+      "A hyper-local services marketplace connecting skilled professionals with customers in their area.",
     url: "https://top-pro-neighboorhood.netlify.app/",
     year: "2022",
     featured: false,
@@ -128,6 +171,8 @@ export const projects = [
   },
   {
     id: 11,
+    fallbackImage: "lifestores",
+    image: "lifestores",
     title: "LifeStore Healthcare Platform",
     category: "Full Stack",
     tags: ["React", "GraphQL", "Django", "Healthcare"],
@@ -141,6 +186,9 @@ export const projects = [
   },
   {
     id: 12,
+    fallbackImage: "cover-web",
+    image: "cover-web",
+    illustrative: true,
     title: "LifeStore Pharmacy",
     category: "Web App",
     tags: ["React", "E-commerce", "Healthcare"],
@@ -154,6 +202,9 @@ export const projects = [
   },
   {
     id: 13,
+    fallbackImage: "cover-code",
+    image: "cover-code",
+    illustrative: true,
     title: "LifeStore POS System",
     category: "Full Stack",
     tags: ["React", "Node.js", "Internal Tools"],
@@ -167,11 +218,13 @@ export const projects = [
   },
   {
     id: 14,
+    fallbackImage: "legacy-taxoga",
     title: "TaxOga",
+    image: "taxoga",
     category: "Web App",
     tags: ["React", "Finance", "Calculator"],
     description:
-      "A tax calculator web app that simplifies tax computation for individuals and businesses. Clean interface with accurate, real-time tax breakdowns.",
+      "A tax services experience for Nigerian individuals and businesses, connecting tax resources, calculators, and expert support in one approachable interface.",
     url: "https://giddaa-flame.vercel.app/",
     year: "2024",
     featured: false,
@@ -180,11 +233,13 @@ export const projects = [
   },
   {
     id: 15,
+    fallbackImage: "legacy-shortener",
     title: "URL Shortener",
+    image: "shortener",
     category: "Web App",
     tags: ["React", "Node.js", "API"],
     description:
-      "A fast, minimal URL shortening service. Paste any long link and get a clean, shareable short URL in seconds.",
+      "A minimal link utility with custom aliases, click tracking, and live updates. Built to make shortening, sharing, and managing links effortless.",
     url: "https://url-shortener-dun-six.vercel.app/",
     year: "2024",
     featured: false,
@@ -193,6 +248,8 @@ export const projects = [
   },
   {
     id: 16,
+    fallbackImage: "detopagro",
+    image: "detopagro",
     title: "Detopagro",
     category: "Web App",
     tags: ["React", "Agriculture", "Platform"],
@@ -203,6 +260,96 @@ export const projects = [
     featured: false,
     color: "#0d2010",
     accentColor: "#86efac",
+  },
+  {
+    id: 17,
+    fallbackImage: "cover-web",
+    title: "J&M Landscape Design",
+    image: "jandm",
+    url: "https://jandm-ten.vercel.app/",
+    description:
+      "A bold, responsive website for a Phoenix landscaping business, showcasing services and guiding visitors toward a free estimate.",
+    category: "Web Design",
+    tags: ["Responsive UI", "Web Development"],
+    year: "",
+    featured: true,
+    color: "#17221b",
+    accentColor: "#c5f478",
+  },
+  {
+    id: 18,
+    fallbackImage: "cover-web",
+    title: "Sonoran Landscape Co.",
+    image: "sonoran",
+    url: "https://sonoran-dusky.vercel.app/",
+    description:
+      "An editorial website for luxury landscape design in Scottsdale, with immersive project imagery and a clear consultation journey.",
+    category: "Web Design",
+    tags: ["Responsive UI", "Web Development"],
+    year: "",
+    featured: true,
+    color: "#17221b",
+    accentColor: "#c5f478",
+  },
+  {
+    id: 19,
+    fallbackImage: "cover-web",
+    title: "Lovely’s Landscaping",
+    image: "lovely",
+    url: "https://lovelyslandscaping.vercel.app/",
+    description:
+      "A welcoming landscaping website presenting custom design, installation, and maintenance services for Scottsdale homeowners.",
+    category: "Web Design",
+    tags: ["Responsive UI", "Web Development"],
+    year: "",
+    featured: true,
+    color: "#17221b",
+    accentColor: "#c5f478",
+  },
+  {
+    id: 20,
+    fallbackImage: "cover-web",
+    title: "Camelback Hardscapes",
+    image: "camelback",
+    url: "https://camelback-nine.vercel.app/",
+    description:
+      "A premium web experience for custom patios, hardscapes, and outdoor living, designed around project discovery and consultation requests.",
+    category: "Web Design",
+    tags: ["Responsive UI", "Web Development"],
+    year: "",
+    featured: true,
+    color: "#17221b",
+    accentColor: "#c5f478",
+  },
+  {
+    id: 21,
+    fallbackImage: "cover-web",
+    title: "Ola of North",
+    image: "ola",
+    url: "https://olaofnorth.com/",
+    description:
+      "A Nigerian food and livestock marketplace connecting farmers and buyers, with product discovery, regional shopping, and seller onboarding.",
+    category: "E-Commerce",
+    tags: ["Marketplace", "Commerce"],
+    year: "",
+    featured: true,
+    color: "#17221b",
+    accentColor: "#c5f478",
+  },
+  {
+    id: 22,
+    title: "Cybertoids by Cyphagenics",
+    image: "cybertoids",
+    fallbackImage: "cover-code",
+    category: "Full Stack",
+    tags: ["Cybersecurity", "Edutainment", "Full Stack"],
+    description:
+      "A futuristic cybersecurity edutainment experience introducing the Cybertoids universe — connecting digital storytelling, interactive experiences, and security awareness.",
+    url: "https://cyphagenics.io/",
+    year: "",
+    featured: true,
+    color: "#172133",
+    accentColor: "#74b9ff",
   },
 ];
 
@@ -224,43 +371,49 @@ export const experience = [
     period: "Mar 2021 – May 2021",
     title: "Back End Development & APIs",
     org: "FreeCodeCamp",
-    description: "Built robust server-side applications and REST APIs, demonstrating proficiency in backend technologies.",
+    description:
+      "Built robust server-side applications and REST APIs, demonstrating proficiency in backend technologies.",
   },
   {
     period: "Jan 2021 – Mar 2021",
     title: "Data Structures & Algorithms",
     org: "FreeCodeCamp",
-    description: "Acquired expertise in efficient algorithms, data structures, and algorithmic problem-solving.",
+    description:
+      "Acquired expertise in efficient algorithms, data structures, and algorithmic problem-solving.",
   },
   {
     period: "Nov 2020 – Feb 2021",
     title: "Front End Development Libraries",
     org: "FreeCodeCamp",
-    description: "Mastered front-end libraries and responsive web design for delivering exceptional user experiences.",
+    description:
+      "Mastered front-end libraries and responsive web design for delivering exceptional user experiences.",
   },
   {
     period: "Jul 2020",
     title: "Programming Foundations",
     org: "LinkedIn Learning",
-    description: "Solidified foundational programming knowledge and core software development principles.",
+    description:
+      "Solidified foundational programming knowledge and core software development principles.",
   },
   {
     period: "Jul 2019 – Mar 2020",
     title: "Full Stack Web Development",
     org: "Little Drop Bootcamp",
-    description: "Comprehensive frontend and backend bootcamp — built dynamic, responsive web applications end-to-end.",
+    description:
+      "Comprehensive frontend and backend bootcamp — built dynamic, responsive web applications end-to-end.",
   },
   {
     period: "2025 – 2027",
     title: "Master of Financial Engineering",
     org: "WorldQuant University",
-    description: "Gained expertise in quantitative finance, algorithmic trading, and financial modeling — skills that enhance my analytical approach to software development.",
+    description:
+      "Ongoing study in quantitative finance, algorithmic trading, and financial modeling.",
   },
   {
     period: "2014 – 2018",
     title: "B.Sc. Chemistry",
     org: "Obafemi Awolowo University",
-    description: "Honed analytical thinking, precision, and complex problem-solving — skills that directly translate to software engineering.",
+    description:
+      "Honed analytical thinking, precision, and complex problem-solving — skills that directly translate to software engineering.",
   },
-
 ];
