@@ -22,6 +22,7 @@ import {
   Code2,
   BrainCircuit,
   Layers3,
+  Database,
   Check,
   Copy,
   Mail,
@@ -32,10 +33,9 @@ import {
 } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 
-const base = "/portfolio";
-const email = "tijanimudathir@gmail.com";
-const resume =
-  "https://drive.google.com/file/d/1ZAVYpg2PGMuFnvD6Tv50j-4MiCRhYDG2/view?usp=sharing";
+import { basePath as base, email, resume } from "@/lib/site";
+import { caseStudies } from "@/lib/work";
+
 const external = { target: "_blank", rel: "noopener noreferrer" };
 
 export function Reveal({
@@ -162,6 +162,7 @@ export function Navigation({ archive = false }: { archive?: boolean }) {
 function Hero() {
   return (
     <section className="hero section-wrap" id="home">
+      <div className="hero-track">
       <div className="hero-main">
         <div className="hero-copy">
           <div className="availability">
@@ -216,15 +217,12 @@ function Hero() {
         </div>
         <DeveloperWorkspace />
       </div>
+      </div>
       <div className="hero-bottom">
         <div className="hero-signature">
           <span className="small-cross">✳</span> FROM FIRST IDEA TO PRODUCTION.
         </div>
-        <div className="hero-meta">
-          <span>BASED IN NIGERIA</span>
-          <span className="muted">WORKING EVERYWHERE ↗</span>
-        </div>
-        <a className="scroll-link" href="#projects">
+        <a className="scroll-link" href="#services">
           SCROLL TO EXPLORE <ArrowDown size={14} />
         </a>
       </div>
@@ -232,28 +230,55 @@ function Hero() {
   );
 }
 
-function Marquee() {
-  const items = [
-    "FULL-STACK DEVELOPMENT",
-    "AI INTEGRATION",
-    "DIGITAL EXPERIENCES",
-    "PRODUCTION SYSTEMS",
-  ];
+const services = [
+  {
+    title: "Full-stack development",
+    example: "PharmIQ",
+    detail: "I took PharmIQ from design to production, building the services behind the pharmacy software with Python and Django.",
+    icon: Code2,
+  },
+  {
+    title: "AI integration",
+    example: "FirstMove",
+    detail: "I connected text and image generation to FirstMove so people can create content inside the app.",
+    icon: BrainCircuit,
+  },
+  {
+    title: "Digital experiences",
+    example: "CapTable",
+    detail: "I built dashboards in Angular that help teams at Coronation work with equity and shareholder data.",
+    icon: Layers3,
+  },
+  {
+    title: "Production systems",
+    example: "COBRA",
+    detail: "I worked on the APIs and validation behind employer records and pension claims in COBRA.",
+    icon: Database,
+  },
+];
+
+function ServiceStack() {
   return (
-    <div className="marquee" role="img" aria-label={items.join(", ")}>
-      <div className="marquee-track" aria-hidden="true">
-        {[0, 1].map((n) => (
-          <div className="marquee-set" key={n}>
-            {items.map((item) => (
-              <span key={item}>
-                {item}
-                <span className="marquee-star">✳</span>
-              </span>
-            ))}
-          </div>
+    <section className="section-wrap services" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">
+        What I <span className="serif-word">build.</span>
+      </h2>
+      <div className="service-stack">
+        {services.map(({ title, example, detail, icon: Icon }, index) => (
+          <article
+            className="service-sheet"
+            key={title}
+            style={{ "--layer": index } as React.CSSProperties}
+          >
+            <h3><Icon aria-hidden="true" strokeWidth={1.5} />{title}</h3>
+            <div className="service-example">
+              <span className="eyebrow">{example}</span>
+              <p>{detail}</p>
+            </div>
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 
@@ -266,6 +291,7 @@ export function ProjectCard({
 }) {
   const [failed, setFailed] = useState(false);
   const [fallbackFailed, setFallbackFailed] = useState(false);
+  const study = caseStudies.find(({ projectId }) => projectId === project.id);
   const preview = failed ? project.fallbackImage : project.image;
   const illustrative =
     project.illustrative ||
@@ -273,9 +299,9 @@ export function ProjectCard({
   return (
     <Reveal className="work-card" delay={(index % 2) * 0.07}>
       <a
-        href={project.url}
-        {...external}
-        aria-label={`Visit ${project.title} (opens in new tab)`}
+        href={study ? `${base}/projects/${study.slug}/` : project.url}
+        {...(study ? {} : external)}
+        aria-label={study ? `Read about ${project.title}` : `Visit ${project.title} (opens in new tab)`}
       >
         <div
           className={`project-visual visual-${project.image || "abstract"}`}
@@ -328,16 +354,16 @@ export function ProjectCard({
             </div>
           )}
           <span className="preview-label">
-            VIEW LIVE PROJECT <ArrowUpRight size={13} />
+            {study ? "VIEW PROJECT" : "VIEW LIVE PROJECT"} <ArrowUpRight size={13} />
           </span>
         </div>
         <div className="project-title-line">
           <h3>{project.title}</h3>
           <ArrowUpRight size={22} />
         </div>
-        <p className="project-description">{project.description}</p>
+        <p className="project-description">{study?.summary ?? project.description}</p>
         <div className="project-tags">
-          {project.tags.map((tag) => (
+          {(study?.stack ?? project.tags).map((tag) => (
             <span key={tag}>{tag}</span>
           ))}
         </div>
@@ -400,58 +426,26 @@ function Work() {
               <span>01 /</span> SELECTED WORK
             </p>
             <h2>
-              Ideas made <AnimatedWords text="real." />
+              Selected <AnimatedWords text="work." />
             </h2>
           </div>
           <p>
-            A few things I’ve helped bring to life.
-            <br />
-            Built for people. Ready for the real world.
+            A few projects I’ve worked on, from private events to pension claims.
           </p>
         </div>
       </Reveal>
       <WorkGrid />
       <div className="work-bottom">
-        <span>There’s more where that came from.</span>
-        <Link className="button button-outline" href="/projects">
+        <span>Browse the full project archive.</span>
+        <a className="button button-outline" href={`${base}/projects/`}>
           All projects <span className="button-count">{projects.length}</span>
           <ArrowUpRight size={16} />
-        </Link>
+        </a>
       </div>
     </section>
   );
 }
 
-const capabilities = [
-  {
-    title: "Full-stack engineering",
-    icon: Code2,
-    text: "From the first interaction to the last API call. Complete web and mobile products, built to work together.",
-    tags: ["React / Next.js", "Node.js / NestJS", "Django", "PostgreSQL"],
-  },
-  {
-    title: "AI, inside the product",
-    icon: BrainCircuit,
-    text: "Support assistants that answer real questions. Content, text, and image generation integrated into everyday product workflows.",
-    tags: [
-      "AI customer support",
-      "Generative AI",
-      "API integration",
-      "Workflow automation",
-    ],
-  },
-  {
-    title: "Built for production",
-    icon: Layers3,
-    text: "Responsive experiences backed by dependable APIs. Bringing the interface, data, and infrastructure together to ship usable software.",
-    tags: [
-      "API architecture",
-      "Responsive UI",
-      "Cloud deployment",
-      "Real-time systems",
-    ],
-  },
-];
 function Expertise() {
   const [active, setActive] = useState(0);
   const steps = [
@@ -484,28 +478,10 @@ function Expertise() {
               </h2>
             </div>
             <p>
-              Great AI needs a great product around it.
-              <br />I bring both sides of that equation.
+              I work on interfaces, APIs and the AI features that connect them.
             </p>
           </div>
         </Reveal>
-        <div className="capabilities">
-          {capabilities.map((c, i) => (
-            <Reveal className="capability" key={c.title} delay={i * 0.1}>
-              <div className="capability-top">
-                <c.icon size={27} strokeWidth={1.3} />
-                <span>0{i + 1}</span>
-              </div>
-              <h3>{c.title}</h3>
-              <p>{c.text}</p>
-              <div className="capability-tags">
-                {c.tags.map((t) => (
-                  <span key={t}>{t}</span>
-                ))}
-              </div>
-            </Reveal>
-          ))}
-        </div>
         <Reveal className="ai-feature">
           <div className="ai-feature-copy">
             <p className="eyebrow">PRACTICAL AI. REAL PRODUCTS.</p>
@@ -516,8 +492,7 @@ function Expertise() {
             </h3>
             <p>
               I integrate AI support into business websites and bring content,
-              text, and image generation into FirstMove / Cyphagenics. The goal
-              is simple: make AI useful where people already work.
+              text, and image generation into FirstMove / Cyphagenics.
             </p>
             <div className="focus-note">
               <span className="status-dot" />
@@ -614,24 +589,19 @@ function About() {
         </div>
         <div className="about-copy">
           <p className="eyebrow">
-            <span>03 /</span> THE HUMAN BEHIND THE CODE
+            <span>03 /</span> ABOUT ME
           </p>
           <h2>
             Hi, I’m <AnimatedWords text="Mudathir." />
           </h2>
           <p className="about-lead">
-            A full-stack developer with a business-first mindset and a growing
-            focus on applied AI.
+            I build software for the web and mobile.
           </p>
           <p>
-            I build across the stack — from responsive websites and mobile
-            experiences to APIs and the systems behind them. My work spans
-            healthcare, finance, commerce, and community products.
+            At FirstMove, I work on what happens when people join a private event. At LifeStore, I worked on the software pharmacies use to run their stores.
           </p>
           <p>
-            With a background in chemistry, I’ve always been drawn to
-            understanding how things work. Today, that curiosity goes into
-            building software and integrating AI that solves practical problems.
+            I like working on both sides of the screen. Sometimes that means getting a mobile interaction right. Other times it means tracing a payment through an API.
           </p>
           <div className="about-links">
             <a className="button button-outline" href={resume} {...external}>
@@ -665,6 +635,8 @@ function About() {
             "TypeScript",
             "Node.js",
             "Python / Django",
+            "Go",
+            "PHP / Laravel",
             "PostgreSQL",
             "React Native",
           ].map((s) => (
@@ -705,7 +677,7 @@ function Contact() {
         <Reveal>
           <div className="contact-top">
             <p className="eyebrow">
-              <span>04 /</span> YOUR NEXT CHAPTER
+              <span>04 /</span> CONTACT
             </p>
             <div className="availability">
               <span className="status-dot" /> OPEN TO COLLABORATION
@@ -725,9 +697,7 @@ function Contact() {
           </h2>
           <div className="contact-bottom">
             <p>
-              A new product. A smarter workflow. A bold idea.
-              <br />
-              Let’s turn it into something people can use.
+              Tell me what you’re building and where you need a hand.
             </p>
             <div className="contact-email">
               <a href={`mailto:${email}`}>{email}</a>
@@ -770,8 +740,75 @@ export function Footer() {
   );
 }
 
+function usePortfolioMotion(paused: boolean) {
+  useEffect(() => {
+    if (paused) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const hero = document.querySelector<HTMLElement>(".hero-main")!;
+    const gallery = document.querySelector<HTMLElement>(".work-section .work-grid")!;
+    const header = document.querySelector<HTMLElement>(".site-header")!;
+    let cards: HTMLElement[] = [];
+    let frame = 0;
+    let columns = 1;
+    let cardTop = 0;
+    let tallest = 0;
+
+    function update() {
+      frame = 0;
+      const track = hero.parentElement!;
+      const distance = track.offsetHeight - hero.offsetHeight;
+      const offset = hero.getBoundingClientRect().top - track.getBoundingClientRect().top;
+      const progress = distance ? Math.min(1, Math.max(0, offset / distance)) : 0;
+      hero.style.setProperty("--travel", String(progress));
+
+      const bounds = cards.map(card => card.getBoundingClientRect());
+      cards.forEach((card, index) => {
+        const next = bounds[index + columns];
+        const overlap = next ? 1 - (next.top - cardTop) / tallest : 0;
+        card.style.setProperty("--cover", String(Math.min(1, Math.max(0, overlap))));
+      });
+    }
+
+    function schedule() {
+      if (!frame && !preference.matches) frame = requestAnimationFrame(update);
+    }
+
+    function measure() {
+      if (preference.matches) return;
+      cards = Array.from(gallery.querySelectorAll<HTMLElement>(".work-card"));
+      columns = getComputedStyle(gallery).gridTemplateColumns.split(" ").length;
+      const top = header.offsetHeight + 8;
+      const pin = (height: number) => Math.min(top, window.innerHeight - height - 16);
+      hero.style.setProperty("--pin", pin(hero.offsetHeight) + "px");
+      tallest = Math.max(...cards.map(card => card.offsetHeight));
+      cardTop = pin(tallest);
+      gallery.style.setProperty("--pin", cardTop + "px");
+      schedule();
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(hero);
+    observer.observe(gallery);
+    const changes = new MutationObserver(measure);
+    changes.observe(gallery, { childList: true });
+    measure();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measure);
+    preference.addEventListener("change", measure);
+    return () => {
+      observer.disconnect();
+      changes.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
+      preference.removeEventListener("change", measure);
+      cancelAnimationFrame(frame);
+    };
+  }, [paused]);
+}
+
 export default function Portfolio() {
   const [paused, setPaused] = useState(false);
+  usePortfolioMotion(paused);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   return (
@@ -784,7 +821,7 @@ export default function Portfolio() {
         <Navigation />
         <main id="main">
           <Hero />
-          <Marquee />
+          <ServiceStack />
           <Work />
           <Expertise />
           <About />

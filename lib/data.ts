@@ -23,7 +23,7 @@ export const projects: Project[] = [
     category: "Mobile / Full Stack",
     tags: ["React Native", "Node.js", "Generative AI"],
     description:
-      "A social platform turning events into interactive communities. Full-stack and mobile development, with AI integrations for content, text, and image generation at FirstMove / Cyphagenics.",
+      "A social platform for private events. I built core React Native features for real-time interactions and contributed to AI integrations for text and image generation at Cyphagenics.",
     url: "https://firstmove.live/",
     year: "2025",
     featured: true,
@@ -33,7 +33,7 @@ export const projects: Project[] = [
   {
     id: 2,
     fallbackImage: "cover-code",
-    image: "cover-code",
+    image: "cobra",
     illustrative: true,
     title: "COBRA (PENCOM)",
     category: "Full Stack",
@@ -86,7 +86,7 @@ export const projects: Project[] = [
     category: "Web App",
     tags: ["Next.js", "UI/UX", "Community"],
     description:
-      "A platform designed to connect people across cultures through shared experiences and content. Focused on building a clean, engaging interface and smooth user interactions.",
+      "A language-learning platform built with Next.js.",
     url: "https://culturebridge.ng/",
     year: "2024",
     featured: false,
@@ -130,7 +130,7 @@ export const projects: Project[] = [
     image: "neighborhood",
     title: "Job Listing Platform",
     category: "Web App",
-    tags: ["React", "CSS", "UX"],
+    tags: ["Vue.js", "API Integration"],
     description:
       "A clean, performant job board with advanced filtering, real-time search, and company profiles.",
     url: "https://top-pro-neighboorhood.netlify.app/",
@@ -350,70 +350,5 @@ export const projects: Project[] = [
     featured: true,
     color: "#172133",
     accentColor: "#74b9ff",
-  },
-];
-
-export const skills = [
-  { name: "React JS", level: 95 },
-  { name: "Next.js", level: 90 },
-  { name: "TypeScript", level: 85 },
-  { name: "Node.js", level: 88 },
-  { name: "Angular", level: 80 },
-  { name: "React Native", level: 82 },
-  { name: "NestJS", level: 78 },
-  { name: "Django", level: 70 },
-  { name: "PostgreSQL", level: 75 },
-  { name: "AWS / GCP", level: 68 },
-];
-
-export const experience = [
-  {
-    period: "Mar 2021 – May 2021",
-    title: "Back End Development & APIs",
-    org: "FreeCodeCamp",
-    description:
-      "Built robust server-side applications and REST APIs, demonstrating proficiency in backend technologies.",
-  },
-  {
-    period: "Jan 2021 – Mar 2021",
-    title: "Data Structures & Algorithms",
-    org: "FreeCodeCamp",
-    description:
-      "Acquired expertise in efficient algorithms, data structures, and algorithmic problem-solving.",
-  },
-  {
-    period: "Nov 2020 – Feb 2021",
-    title: "Front End Development Libraries",
-    org: "FreeCodeCamp",
-    description:
-      "Mastered front-end libraries and responsive web design for delivering exceptional user experiences.",
-  },
-  {
-    period: "Jul 2020",
-    title: "Programming Foundations",
-    org: "LinkedIn Learning",
-    description:
-      "Solidified foundational programming knowledge and core software development principles.",
-  },
-  {
-    period: "Jul 2019 – Mar 2020",
-    title: "Full Stack Web Development",
-    org: "Little Drop Bootcamp",
-    description:
-      "Comprehensive frontend and backend bootcamp — built dynamic, responsive web applications end-to-end.",
-  },
-  {
-    period: "2025 – 2027",
-    title: "Master of Financial Engineering",
-    org: "WorldQuant University",
-    description:
-      "Ongoing study in quantitative finance, algorithmic trading, and financial modeling.",
-  },
-  {
-    period: "2014 – 2018",
-    title: "B.Sc. Chemistry",
-    org: "Obafemi Awolowo University",
-    description:
-      "Honed analytical thinking, precision, and complex problem-solving — skills that directly translate to software engineering.",
   },
 ];

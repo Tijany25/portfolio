@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { Navigation, WorkGrid, Footer } from "../components/Portfolio";
-export const metadata: Metadata = {
-  title: "Projects — Mudathir Tijani",
-  description:
-    "Selected AI integrations, full-stack applications, and business websites by Mudathir Tijani.",
-};
+export const metadata = pageMetadata(
+  "/projects/",
+  "Software Projects | Mudathir Tijani",
+  "Explore mobile apps, AI integrations, web platforms and websites built by Mudathir Tijani.",
+  "/projects/firstmove.jpg",
+);
 export default function ProjectsPage() {
   return (
     <div id="top">
@@ -22,13 +23,13 @@ export default function ProjectsPage() {
           <div>
             <p className="eyebrow">THE PROJECT ARCHIVE</p>
             <h1>
-              Built with <span className="serif-word">purpose.</span>
+              Project <span className="serif-word">archive.</span>
             </h1>
           </div>
           <p>
             Websites, applications, and connected systems.
             <br />
-            Explore the work behind the words.
+            Filter by the kind of work you’re interested in.
           </p>
         </div>
         <WorkGrid archive />

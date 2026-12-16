@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import {
-  Code2,
   GitBranch,
   Braces,
   Database,
@@ -24,19 +23,11 @@ export default function DeveloperWorkspace() {
           height={667}
           priority
         />
-        <div className="photo-caption">
-          <Code2 size={16} />
-          <span>
-            DESIGNED WITH INTENT.
-            <br />
-            <strong>ENGINEERED TO LAST.</strong>
-          </span>
-        </div>
       </div>
       <div
         className="code-window"
         role="img"
-        aria-label="Illustrative TypeScript code connecting an interface, API, data, and AI"
+        aria-label="TypeScript example filtering upcoming events"
       >
         <div className="code-window-bar">
           <span className="window-dots">
@@ -44,51 +35,15 @@ export default function DeveloperWorkspace() {
             <i />
             <i />
           </span>
-          <span>system.ts</span>
+          <span>events.ts</span>
           <Braces size={13} />
         </div>
         <div className="code-window-body" aria-hidden="true">
-          <div>
-            <span>01</span>
-            <code>
-              <b>const</b> product = build({"{"}
-            </code>
-          </div>
-          <div>
-            <span>02</span>
-            <code>
-              {" "}
-              interface: <em>&quot;human-first&quot;</em>,
-            </code>
-          </div>
-          <div>
-            <span>03</span>
-            <code>
-              {" "}
-              architecture: <em>&quot;scalable&quot;</em>,
-            </code>
-          </div>
-          <div>
-            <span>04</span>
-            <code>
-              {" "}
-              intelligence: <em>&quot;purposeful&quot;</em>,
-            </code>
-          </div>
-          <div>
-            <span>05</span>
-            <code>
-              {" "}
-              quality: <em>&quot;by design&quot;</em>
-            </code>
-          </div>
-          <div>
-            <span>06</span>
-            <code>
-              {"});"}
-              <i className="code-cursor" />
-            </code>
-          </div>
+          <div><span>01</span><code><b>const</b> now = Date.now();</code></div>
+          <div><span>02</span><code><b>const</b> upcoming = events</code></div>
+          <div><span>03</span><code>{"  "}.<em>filter</em>{"(event =>"}</code></div>
+          <div><span>04</span><code>{"    event.startsAt > now"}</code></div>
+          <div><span>05</span><code>{"  );"}<i className="code-cursor" /></code></div>
         </div>
         <div className="code-window-footer">
           <GitBranch size={11} /> main <span>TypeScript</span>
@@ -116,7 +71,7 @@ export default function DeveloperWorkspace() {
       </div>
       <div className="workspace-bottom">
         <Terminal size={13} />
-        <span>THINK IN SYSTEMS. BUILD FOR PEOPLE.</span>
+        <span>events.ts</span>
         <span className="workspace-plus">+</span>
       </div>
     </div>

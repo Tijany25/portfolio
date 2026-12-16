@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
+import { basePath } from "./lib/site";
+
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/portfolio",
-  assetPrefix: "/portfolio/",
+  basePath,
   trailingSlash: true,
   images: { unoptimized: true },
 };

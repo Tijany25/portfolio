@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-export const metadata: Metadata = {
-  title: "Mudathir Tijani — Full-Stack & AI Developer",
-  description:
-    "Full-stack developer building complete digital products with AI customer support, content generation, and intelligent workflows. Explore work by Mudathir Tijani.",
-  openGraph: {
-    title: "Mudathir Tijani — Full-Stack & AI Developer",
-    description:
-      "Thoughtful interfaces. Powerful systems. AI that does real work.",
-    type: "website",
-  },
-};
+export const metadata: Metadata = { authors: [{ name: "Mudathir Tijani" }] };
+
 export default function RootLayout({
   children,
 }: {
