@@ -374,7 +374,7 @@ export function ProjectCard({
 
 export function WorkGrid({ archive = false }: { archive?: boolean }) {
   const [filter, setFilter] = useState("All work");
-  const featuredIds = [1, 14, 3, 2, 22, 6, 19, 20];
+  const featuredIds = [1, 14, 3, 2, 22, 6, 23, 19, 20, 24];
   const source = archive
     ? projects
     : featuredIds.map((id) => projects.find((p) => p.id === id)!);
